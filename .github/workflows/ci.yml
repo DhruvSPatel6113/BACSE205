@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Syntax check all Python files
+        run: |
+          python -m compileall -q .
+
+      - name: Run Assessment 1 unit tests
+        working-directory: assessment-01-ai-assistant
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Smoke test Assessment 1 CLI
+        working-directory: assessment-01-ai-assistant
+        run: |
+          python main.py --all > /dev/null
