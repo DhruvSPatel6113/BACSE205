@@ -21,6 +21,7 @@ Lab assessments and projects for **BACSE205 – Fundamentals of AI and ML Lab** 
 │   ├── workflows/ci.yml
 │   ├── dependabot.yml
 │   └── PULL_REQUEST_TEMPLATE.md
+├── _template/                 # Standard starter layout for new assessments
 ├── assessment-01-ai-assistant/
 │   ├── assistant/
 │   ├── docs/

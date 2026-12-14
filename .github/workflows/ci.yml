@@ -29,10 +29,14 @@ jobs:
         run: |
           python -m compileall -q .
 
-      - name: Run Assessment 1 unit tests
-        working-directory: assessment-01-ai-assistant
+      - name: Run unit tests across all assessments
         run: |
-          python -m unittest discover -s tests -v
+          for dir in assessment-*/; do
+            if [ -d "${dir}tests" ]; then
+              echo "=== Testing ${dir} ==="
+              (cd "$dir" && python -m unittest discover -s tests -v)
+            fi
+          done
 
       - name: Smoke test Assessment 1 CLI
         working-directory: assessment-01-ai-assistant
